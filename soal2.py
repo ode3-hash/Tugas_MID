@@ -2,27 +2,35 @@
 #Nama : Rayhan Ode
 #kelas : 1/B
 
+# 1. Simpan nama dan harga dalam tuple produk, serta tentukan jumlah pembelian
+nama_paket = input("Masukkan nama paket: ")
+harga_paket = float(input("Masukkan harga paket: "))
+jumlah = int(input("Masukkan jumlah pembelian: "))
 
-#Data produk dan harga paket
-produk1= ("paket kabel", 25000)
-produk2= ("paket sensor", 50000)
-
-jumlah = input(int("jumlah paket yang dibeli:"))
-
+produk = (nama_paket, harga_paket)
 nama, harga = produk
-subtotal = harga * jumlah
 
-if subtotal >= 150000:
-    diskon = 0.10 * subtotal
+# Validasi sederhana sesuai ketentuan: harga tidak negatif, jumlah positif
+if harga < 0 or jumlah <= 0:
+    print("Input tidak valid! Harga tidak boleh negatif dan jumlah harus positif.")
 else:
-    diskon = 0
+    # 2. Hitung subtotal
+    subtotal = harga * jumlah
 
-bayar = subtotal - diskon
+    # 3. Satu if-else untuk diskon 10% jika subtotal minimal Rp150.000
+    if subtotal >= 150000:
+        diskon = 0.10 * subtotal
+    else:
+        diskon = 0
 
-print("=== NOTA PEMBELIAN ===")
-print(f"{'Nama Paket':<12}: {nama:<15}")
-print(f"{'Jumlah':<12}: {jumlah:>15}")
-print(f"{'Harga':<12}: {harga:>15.2f}")
-print(f"{'Subtotal':<12}: {subtotal:>15.2f}")
-print(f"{'Diskon':<12}: {diskon:>15.2f}")
-print(f"{'Bayar':<12}: {bayar:>15.2f}")
+    # 4. Hitung total bayar
+    bayar = subtotal - diskon
+
+    # 5. Tampilkan nota dengan f-string: nama rata kiri, angka rata kanan, 2 desimal
+    print("\n=== NOTA PEMBELIAN PAKET PRAKTIKUM ===")
+    print(f"{'Nama Paket':<15} : {nama:<20}")
+    print(f"{'Jumlah':<15} : {jumlah:>20}")
+    print(f"{'Harga':<15} : {harga:>20.2f}")
+    print(f"{'Subtotal':<15} : {subtotal:>20.2f}")
+    print(f"{'Diskon':<15} : {diskon:>20.2f}")
+    print(f"{'Bayar':<15} : {bayar:>20.2f}")
